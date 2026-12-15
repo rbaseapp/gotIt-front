@@ -3339,5 +3339,15 @@
     "extensionGuide": "Extension setup guide",
     "emailMismatch": "Choose the provider account with the same email address as your GotIt account.",
     "alreadyLinked": "This provider account is already linked to another user."
+  },
+  "curriculumReading": {
+    "title": "课程阅读",
+    "minutes": "{{count}} 分钟",
+    "after": "在 {{stage}} 之后",
+    "recommended": "建议先完成前一步。",
+    "questions": "阅读思考题",
+    "completed": "已读",
+    "saving": "正在保存…",
+    "markRead": "标记为已读"
   }
 }

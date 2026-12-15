@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { PathArtwork } from "./PathArtwork";
 import { useUnitPathChoices } from "./UnitPathChoices";
 import { LearningPathControls, PathStepChoice } from "./LearningPathControls";
+import { UnitReadings } from "./UnitReadings";
 import { englishPathLevels } from "../lib/englishPath";
 import type { WordPack } from "../lib/product";
 import { errorMessage } from "../lib/product";
@@ -190,6 +191,7 @@ export function EnglishUnitMap({
           {t("structuredUi.allUnits")}
         </button>
       </div>
+      {ready && path && <UnitReadings path={path} onChanged={onPathChanged} />}
       <section className="unit-roadmap-card" data-figma-desktop="43:2557">
         <header className="unit-roadmap-heading">
           <h2 dir="auto">{current.title}</h2>

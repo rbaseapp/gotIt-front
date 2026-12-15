@@ -3339,5 +3339,15 @@
     "extensionGuide": "Extension setup guide",
     "emailMismatch": "Choose the provider account with the same email address as your GotIt account.",
     "alreadyLinked": "This provider account is already linked to another user."
+  },
+  "curriculumReading": {
+    "title": "Lecturas del curso",
+    "minutes": "{{count}} min",
+    "after": "Después de {{stage}}",
+    "recommended": "Se recomienda completar primero el paso anterior.",
+    "questions": "Preguntas de lectura",
+    "completed": "Leído",
+    "saving": "Guardando…",
+    "markRead": "Marcar como leído"
   }
 }

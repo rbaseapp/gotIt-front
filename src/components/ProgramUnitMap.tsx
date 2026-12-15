@@ -33,6 +33,7 @@ import {
   type PathChoiceControl,
 } from "./LearningPathControls";
 import { useUnitPathChoices } from "./UnitPathChoices";
+import { UnitReadings } from "./UnitReadings";
 import { Modal } from "./Modal";
 
 type Props = ComponentProps<typeof EnglishUnitMap> & {
@@ -565,6 +566,7 @@ export function ProgramUnitMap({
           onWords={onWords}
         />
       </div>
+      {ready && path && <UnitReadings path={path} onChanged={onPathChanged} />}
       <nav className="pm-tools" aria-label={t("structuredUi.sections")}>
         <Link to="/courses">{t("pathUi.programTitle")}</Link>
         <label>

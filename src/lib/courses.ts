@@ -27,7 +27,7 @@ export const courseUnitSchema = z.object({
   syllabusKeys: z.array(z.string()),
   grammar: z.array(z.string()),
   vocabulary: z.array(z.string()),
-  lessons: z.array(z.object({ title: z.string(), objective: z.string() })),
+  lessons: z.array(z.object({ title: z.string(), objective: z.string(), durationMinutes:z.number().int().optional() })),
   estimatedMinutes: z.number(),
   homeworkExample: z.string(),
   successTask: z.string(),

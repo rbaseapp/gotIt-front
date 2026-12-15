@@ -4,6 +4,21 @@ import { product, uuid } from "./product";
 
 const station = z.enum(["supported", "midpoint", "review"]);
 export const unitLearningPathSchema = z.object({
+  readings: z
+    .array(
+      z.object({
+        id: z.string(),
+        title: z.string(),
+        passage: z.string(),
+        after: z.string(),
+        estimatedMinutes: z.number(),
+        questions: z.array(z.string()),
+        contentHash: z.string(),
+        complete: z.boolean(),
+        recommended: z.boolean(),
+      }),
+    )
+    .optional(),
   packId: uuid,
   navigationRevision: z.number().int().optional(),
   navigationComplete: z.boolean().optional(),
@@ -63,6 +78,17 @@ export const chooseUnitPath = (
     `private-lessons/units/${id}/path-choices`,
     "POST",
     input,
+  );
+export const completeUnitReading = (
+  id: string,
+  readingId: string,
+  contentHash: string,
+) =>
+  product(
+    z.object({ path: unitLearningPathSchema }),
+    `private-lessons/units/${id}/readings/${encodeURIComponent(readingId)}`,
+    "POST",
+    { contentHash },
   );
 export function homeworkTaskLink(
   id: string,

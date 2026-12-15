@@ -3338,5 +3338,15 @@
     "extensionGuide": "מדריך הגדרת התוסף",
     "emailMismatch": "בחרו את חשבון הספק עם אותה כתובת אימייל של חשבון GotIt.",
     "alreadyLinked": "החשבון הזה כבר מקושר למשתמש אחר."
+  },
+  "curriculumReading": {
+    "title": "מאמרים במסלול",
+    "minutes": "{{count}} דקות",
+    "after": "אחרי {{stage}}",
+    "recommended": "מומלץ להשלים תחילה את השלב הקודם.",
+    "questions": "שאלות מנחות לקריאה",
+    "completed": "נקרא",
+    "saving": "שומר…",
+    "markRead": "סיימתי לקרוא"
   }
 }

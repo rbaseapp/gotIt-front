@@ -1091,3 +1091,7 @@
     scroll-behavior: auto !important;
   }
 }
+
+.unit-reading-step { padding: 1rem; border-block-start: 1px solid var(--border, #dce3eb); }
+.unit-reading-step summary { cursor: pointer; padding-block: .5rem; }
+.unit-reading-step article { margin-block: 1rem; max-width: 70ch; }

@@ -3387,5 +3387,15 @@
     "extensionGuide": "Extension setup guide",
     "emailMismatch": "Choose the provider account with the same email address as your GotIt account.",
     "alreadyLinked": "This provider account is already linked to another user."
+  },
+  "curriculumReading": {
+    "title": "قراءات المسار",
+    "minutes": "{{count}} دقائق",
+    "after": "بعد {{stage}}",
+    "recommended": "يُنصح بإكمال الخطوة السابقة أولاً.",
+    "questions": "أسئلة للتفكير",
+    "completed": "تمت القراءة",
+    "saving": "جارٍ الحفظ…",
+    "markRead": "أنهيت القراءة"
   }
 }
