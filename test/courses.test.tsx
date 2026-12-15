@@ -57,6 +57,7 @@ function renderRoute(path: string) {
       <Routes>
         <Route path="/courses/:courseId" element={<CoursePage />} />
         <Route path="/courses" element={<CoursePage />} />
+        <Route path="/private-lesson" element={<CoursePage />} />
         <Route path="/homework/:homeworkId" element={<HomeworkPage />} />
       </Routes>
     </MemoryRouter>,
@@ -439,6 +440,28 @@ describe("personal course experience", () => {
       "href",
       `/homework/${practice.id}`,
     );
+  });
+  it("continues the dashboard language instead of the last course in another language", async () => {
+    const english = courseWithPlan(true);
+    const spanish = courseWithPlan(true);
+    spanish.id = "10000000-0000-4000-8000-000000000002";
+    spanish.preferences.targetLanguageCode = "es";
+    chooseProgram(english.id, { id: "test-user", applicationId: "demo" }, "en");
+    mocks.list.mockResolvedValue({
+      courses: [english, spanish],
+      homework: [fixtureHomework],
+      available: true,
+    });
+    renderRoute("/private-lesson?language=es");
+    expect(
+      await screen.findByRole("link", { name: "מתחילים את השיעור הבא" }),
+    ).toHaveAttribute(
+      "href",
+      expect.stringContaining(`course=${spanish.id}&language=es`),
+    );
+    expect(
+      screen.queryByRole("link", { name: "מתחילים לתרגל" }),
+    ).not.toBeInTheDocument();
   });
   it("saves preference approval before generating the plan, then waits for a separate course approval", async () => {
     const user = userEvent.setup();

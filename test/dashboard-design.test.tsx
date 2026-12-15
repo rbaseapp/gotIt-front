@@ -579,6 +579,12 @@ describe("dashboard context", () => {
       screen.getByRole("progressbar", { name: "התקדמות בתוכנית" }),
     ).toHaveAttribute("aria-valuenow", "0");
     const tasks = screen.getByRole("region", { name: "צעדים קטנים להיום" });
+    const teacherTask = within(tasks)
+      .getByText("שיחה עם מורה AI")
+      .closest("li")!;
+    expect(
+      within(teacherTask).getByRole("link", { name: "מתחילים" }),
+    ).toHaveAttribute("href", "/private-lesson?language=en&return=%2Fdashboard");
     expect(within(tasks).getByText("+100 XP")).toBeInTheDocument();
     expect(within(tasks).getByText("75 XP")).toHaveClass("completed");
     expect(within(tasks).getByText("+50 XP")).toBeInTheDocument();

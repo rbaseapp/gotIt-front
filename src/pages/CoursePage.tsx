@@ -56,6 +56,7 @@ export function CoursePage() {
   const { courseId } = useParams();
   const [searchParams] = useSearchParams();
   const newCourse = searchParams.get("new") === "1";
+  const requestedLanguage = searchParams.get("language") || undefined;
   const navigate = useNavigate();
   const [courses, setCourses] = useState<Course[]>([]),
     [homework, setHomework] = useState<HomeworkSummary[]>([]);
@@ -84,7 +85,7 @@ export function CoursePage() {
     Pick<CoursePreferences, "path" | "goal">
   >({ path: "goal", goal: "" });
   const [target, setTarget] = useState(
-    searchParams.get("language") ||
+    requestedLanguage ||
       profile.languages[0]?.languageCode ||
       profile.defaultSourceLanguage ||
       "en",
@@ -277,9 +278,13 @@ export function CoursePage() {
     (item) =>
       item.status !== "completed" && (!course || item.courseId === course.id),
   );
-  const savedProgram = selectedProgram(user);
+  const savedProgram = selectedProgram(user, requestedLanguage);
   const resumableCourses = courses.filter(
-    (item) => item.activeVersion !== null && item.nextLesson,
+    (item) =>
+      item.activeVersion !== null &&
+      item.nextLesson &&
+      (!requestedLanguage ||
+        item.preferences.targetLanguageCode === requestedLanguage),
   );
   const resumeCourse =
     resumableCourses.find((item) => item.id === savedProgram) ??

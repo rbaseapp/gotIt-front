@@ -606,7 +606,7 @@ export function DevDashboardPage() {
                       {
                         title: t("newDashboard.talkToTeacher"),
                         detail: t("newDashboard.teacherHelp"),
-                        to: `/private-lesson?${new URLSearchParams({ practice: "free", language: code, return: "/dashboard" })}`,
+                        to: `/private-lesson?${new URLSearchParams({ language: code, return: "/dashboard" })}`,
                         Icon: MessageCircle,
                         reward: d.gamification.dailyTaskRewards?.conversation,
                       },

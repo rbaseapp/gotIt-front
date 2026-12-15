@@ -112,14 +112,14 @@ for (const viewport of [
     const words = page.getByRole("link", { name: "מתחילים תרגול חכם" });
     const lesson = page
       .locator(".ux-explore")
-      .getByRole("link", { name: "שיחה עם מורה" });
+      .getByRole("link", { name: "שיעור פרטי" });
     await expect(words).toHaveAttribute(
       "href",
       "/learn/smart?language=en&return=%2Fdashboard",
     );
     await expect(lesson).toHaveAttribute(
       "href",
-      "/private-lesson?practice=free",
+      "/private-lesson",
     );
     await expect(page.locator(".ux-home-next")).toBeVisible();
     await expect(page.locator(".ux-home-heading h1")).toHaveText(
@@ -181,5 +181,12 @@ for (const viewport of [
       path: `test-results/dashboard-${viewport.width}-${viewport.height}.png`,
       fullPage: true,
     });
+    if (viewport.width === 390) {
+      await lesson.click();
+      await expect(page).toHaveURL(/\/private-lesson$/);
+      await expect(
+        page.getByRole("button", { name: "בונים תוכנית עם המורה" }),
+      ).toBeVisible();
+    }
   });
 }

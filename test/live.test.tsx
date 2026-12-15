@@ -1732,9 +1732,9 @@ describe("live server-backed flows", () => {
     ).toHaveAttribute("href", "/learn/smart?language=en&return=%2Fdashboard");
     expect(
       within(document.querySelector(".ux-explore")!).getByRole("link", {
-        name: "שיחה עם מורה",
+        name: "שיעור פרטי",
       }),
-    ).toHaveAttribute("href", "/private-lesson?practice=free");
+    ).toHaveAttribute("href", "/private-lesson");
     expect(
       screen.getAllByRole("link", { name: "מתחילים תרגול חכם" }),
     ).toHaveLength(1);
@@ -1809,9 +1809,9 @@ describe("live server-backed flows", () => {
     ).toHaveAttribute("href", "/vocabulary");
     expect(
       within(document.querySelector(".ux-explore")!).getByRole("link", {
-        name: "שיחה עם מורה",
+        name: "שיעור פרטי",
       }),
-    ).toHaveAttribute("href", "/private-lesson?practice=free");
+    ).toHaveAttribute("href", "/private-lesson");
     expect(
       screen.queryByText("מסלול השיעורים הפרטיים שלך"),
     ).not.toBeInTheDocument();

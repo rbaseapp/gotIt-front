@@ -15,8 +15,8 @@ export const navItems = [
   { to: "/vocabulary", labelKey: "ux.words", icon: Bookmark },
   { to: "/learn", labelKey: "ux.practice", icon: Gamepad2 },
   {
-    to: "/private-lesson?practice=free",
-    labelKey: "ux.freeChat",
+    to: "/private-lesson",
+    labelKey: "nav.privateLesson",
     icon: MessageCircle,
     liveOnly: true,
   },
@@ -30,7 +30,7 @@ const byRoute = new Map(navItems.map((item) => [item.to, item]));
 export const topbarNavigation = [
   "/dashboard",
   "/courses",
-  "/private-lesson?practice=free",
+  "/private-lesson",
   "/learn",
   "/vocabulary",
 ].flatMap((route) => {

@@ -143,14 +143,14 @@ it.each([
   ).toEqual([
     { href: "/dashboard", text: i18n.t("ux.today") },
     { href: "/courses", text: i18n.t("ux.programs") },
-    { href: "/private-lesson?practice=free", text: i18n.t("ux.freeChat") },
+    { href: "/private-lesson", text: i18n.t("nav.privateLesson") },
     { href: "/learn", text: i18n.t("ux.practice") },
     { href: "/vocabulary", text: i18n.t("ux.words") },
   ]);
   if (entry !== "/account")
     expect(nav.querySelector(".active")).toHaveAttribute(
       "href",
-      entry === "/private-lesson" ? "/private-lesson?practice=free" : entry,
+      entry,
     );
   expect(document.querySelectorAll(".app-topbar")).toHaveLength(1);
   expect(document.querySelector(".topbar")).toBeNull();
