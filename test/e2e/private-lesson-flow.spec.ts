@@ -207,6 +207,7 @@ for (const language of ["he", "en"])
         );
       });
       await page.goto("/private-lesson?practice=free");
+      await expect(page.locator(".private-lesson-heading a[href='/private-lesson']")).toBeVisible();
       await expect(page.locator(".sidebar")).not.toBeVisible();
       const ready = await page.locator(".lesson-ready-card").boundingBox();
       const preferencesBox = await page

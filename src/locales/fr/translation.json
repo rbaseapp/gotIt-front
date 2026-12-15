@@ -1728,6 +1728,11 @@
     "earlierLessons": "Cours précédents"
   },
   "courseStart": {
+    "conversationIntro": "Discutez d’un sujet qui vous intéresse, avec une brève correction de temps en temps. Reprenez un point de la conversation précédente à chaque rencontre.",
+    "conversationTopic": "De quoi souhaitez-vous parler ?",
+    "conversationExample": "Par exemple, parler de politique en anglais et expliquer votre point de vue sur le système électoral.",
+    "conversationLevel": "Niveau de conversation",
+    "conversationAuto": "Selon mon profil et la conversation",
     "intro": "Choisissez un type de parcours et un objectif. Chaque leçon s'appuie sur la précédente, avec des exercices ciblés entre les séances.",
     "goalExample": "Par exemple, je veux passer un entretien d’embauche en anglais."
   },
@@ -1825,6 +1830,7 @@
     "save": "Enregistrer",
     "path": "Type de parcours",
     "paths": {
+      "conversation": "Conversation naturelle",
       "comprehensive": "Apprentissage complet",
       "grammar": "Grammaire systématique",
       "goal": "Objectif pratique"

@@ -441,6 +441,18 @@ describe("personal course experience", () => {
       `/homework/${practice.id}`,
     );
   });
+  it("sends the topic and chosen speaking level for a natural conversation course", async () => {
+    const user = userEvent.setup();
+    mocks.start.mockResolvedValue({ course: fixtureCourse });
+    renderRoute("/courses");
+    await user.click(await screen.findByRole("radio", { name: "שיחה טבעית" }));
+    await user.type(screen.getByLabelText("על מה נרצה לדבר?"), "פוליטיקה ובחירות");
+    await user.selectOptions(screen.getByLabelText("רמת שיחה"), "B2");
+    await user.click(screen.getByRole("button", { name: "בונים תוכנית עם המורה" }));
+    expect(mocks.start).toHaveBeenCalledWith(expect.objectContaining({
+      direction: { path: "conversation", goal: "פוליטיקה ובחירות", startingLevel: "B2" },
+    }));
+  });
   it("continues the dashboard language instead of the last course in another language", async () => {
     const english = courseWithPlan(true);
     const spanish = courseWithPlan(true);

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Pencil } from "lucide-react";
-import type { Course, CoursePreferences } from "../lib/courses";
+import { coursePaths, type Course, type CoursePreferences } from "../lib/courses";
 import { getBilingualLanguageOptions } from "../lib/languages";
 import { LanguageCombobox } from "./LanguageCombobox";
 
@@ -186,7 +186,7 @@ export function PreferenceReview({
       return select(
         "path",
         t("courses.path"),
-        (["comprehensive", "grammar", "goal"] as const).map(
+        coursePaths.map(
           (value) => [value, t(`courses.paths.${value}`)] as const,
         ),
       );

@@ -1,27 +1,29 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
-import type { CoursePreferences } from "../lib/courses";
-
-type Direction = Pick<CoursePreferences, "path" | "goal">;
-const paths = ["goal", "comprehensive", "grammar"] as const;
+import {
+  coursePaths,
+  courseStartingLevels,
+  type CourseDirection,
+} from "../lib/courses";
 
 export function CourseDirectionFields({
   direction,
   onChange,
   disabled,
 }: {
-  direction: Direction;
-  onChange: (direction: Direction) => void;
+  direction: CourseDirection;
+  onChange: (direction: CourseDirection) => void;
   disabled: boolean;
 }) {
   const { t } = useTranslation();
   const pathName = useId();
+  const conversation = direction.path === "conversation";
   return (
     <>
       <fieldset className="course-direction" disabled={disabled}>
         <legend>{t("courses.path")}</legend>
         <div className="course-direction-options">
-          {paths.map((path) => (
+          {coursePaths.map((path) => (
             <label key={path}>
               <input
                 type="radio"
@@ -36,7 +38,9 @@ export function CourseDirectionFields({
         </div>
       </fieldset>
       <label className="course-goal-field">
-        <span>{t("courses.goal")}</span>
+        <span>
+          {t(conversation ? "courseStart.conversationTopic" : "courses.goal")}
+        </span>
         <textarea
           dir="auto"
           rows={2}
@@ -47,9 +51,33 @@ export function CourseDirectionFields({
           onChange={(event) =>
             onChange({ ...direction, goal: event.target.value })
           }
-          placeholder={t("courseStart.goalExample")}
+          placeholder={t(
+            conversation
+              ? "courseStart.conversationExample"
+              : "courseStart.goalExample",
+          )}
         />
       </label>
+      {conversation && (
+        <label className="course-goal-field">
+          <span>{t("courseStart.conversationLevel")}</span>
+          <select
+            disabled={disabled}
+            value={direction.startingLevel ?? ""}
+            onChange={(event) => {
+              const startingLevel = courseStartingLevels.find(
+                (level) => level === event.target.value,
+              );
+              onChange({ ...direction, startingLevel });
+            }}
+          >
+            <option value="">{t("courseStart.conversationAuto")}</option>
+            {courseStartingLevels.map((level) => (
+              <option key={level}>{level}</option>
+            ))}
+          </select>
+        </label>
+      )}
     </>
   );
 }

@@ -1,6 +1,49 @@
 import { expect, test } from "@playwright/test";
-import { courseWithPlan, fixtureHomework } from "../course-fixtures";
+import {
+  courseWithPlan,
+  fixtureCourse,
+  fixtureHomework,
+} from "../course-fixtures";
 import { figmaFixtures } from "./figma-fixtures";
+
+test("a natural conversation program goes from topic and level to preference review", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await figmaFixtures(page, "he");
+  const course = {
+    ...fixtureCourse,
+    ready: true,
+    messages: [],
+    suggestions: [],
+    preferences: {
+      ...fixtureCourse.preferences,
+      path: "conversation",
+      startingLevel: "B2",
+      goal: "פוליטיקה ובחירות",
+    },
+  };
+  await page.route("**/api/v1/courses/intake", (route) => {
+    expect(route.request().postDataJSON().direction).toEqual({
+      path: "conversation",
+      startingLevel: "B2",
+      goal: "פוליטיקה ובחירות",
+    });
+    return route.fulfill({ status: 201, json: { course } });
+  });
+  await page.route(`**/api/v1/courses/${course.id}`, (route) =>
+    route.fulfill({ json: { course } }),
+  );
+  await page.goto("/private-lesson");
+  await page.getByRole("link", { name: "תוכנית שיעורים חדשה" }).click();
+  await page.getByRole("radio", { name: "שיחה טבעית" }).check();
+  await page.getByLabel("על מה נרצה לדבר?").fill("פוליטיקה ובחירות");
+  await page.getByLabel("רמת שיחה").selectOption("B2");
+  await page.getByRole("button", { name: "בונים תוכנית עם המורה" }).click();
+  await expect(
+    page.getByRole("button", { name: "ההעדפות מתאימות — נבנה תוכנית" }),
+  ).toBeVisible();
+});
 
 for (const width of [390, 1440]) {
   test(`private lesson programs preserve the report and exercise context at ${width}px`, async ({

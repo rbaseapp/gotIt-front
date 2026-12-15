@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { BookOpen, Play } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { privateProgramLink } from "../lib/courses";
 import {
   listPrivateLessons,
   type SavedPrivateLesson,
@@ -95,7 +96,14 @@ export function LastLessonCard() {
             <Play size={17} /> {t("dashboard.practiceLastLesson")}
           </Link>
         )}
-        <Link className="button secondary" to="/private-lesson?practice=free">
+        <Link
+          className="button secondary"
+          to={
+            lesson.course?.courseId
+              ? `${privateProgramLink(lesson.course.courseId)}&record=${lesson.id}`
+              : `/history?${new URLSearchParams({ view: "lessons", language: lesson.targetLanguageCode })}`
+          }
+        >
           {t("dashboard.viewLessonJournal")}
         </Link>
       </div>

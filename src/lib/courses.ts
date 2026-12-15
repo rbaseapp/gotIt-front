@@ -2,10 +2,17 @@ import { z } from "zod";
 import { product, uuid } from "./product";
 
 const level = z.enum(["A1", "A2", "B1", "B2", "C1", "C2"]);
+export const coursePaths = [
+  "goal",
+  "comprehensive",
+  "grammar",
+  "conversation",
+] as const;
+export const courseStartingLevels = level.options;
 export const coursePreferencesSchema = z.object({
   targetLanguageCode: z.string(),
   supportLanguageCode: z.string(),
-  path: z.enum(["comprehensive", "grammar", "goal"]),
+  path: z.enum(coursePaths),
   goal: z.string(),
   experience: z.string(),
   startingLevel: level,
@@ -191,6 +198,9 @@ export const homeworkSchema = homeworkSummarySchema.extend({
 });
 export type Course = z.infer<typeof courseSchema>;
 export type CoursePreferences = z.infer<typeof coursePreferencesSchema>;
+export type CourseDirection = Pick<CoursePreferences, "path" | "goal"> & {
+  startingLevel?: CoursePreferences["startingLevel"];
+};
 export type CourseUnit = z.infer<typeof courseUnitSchema>;
 export type Homework = z.infer<typeof homeworkSchema>;
 export type HomeworkSummary = z.infer<typeof homeworkSummarySchema>;
@@ -248,7 +258,7 @@ export const courseApi = {
     targetLanguageCode: string;
     supportLanguageCode: string;
     eventId: string;
-    direction?: Pick<CoursePreferences, "path" | "goal">;
+    direction?: CourseDirection;
   }) => product(courseResponse, "courses/intake", "POST", input),
   command: (
     id: string,

@@ -1774,6 +1774,11 @@
     "earlierLessons": "Earlier lessons"
   },
   "courseStart": {
+    "conversationIntro": "Talk about a topic you care about, with an occasional brief correction. Pick up a thread from the last conversation each time.",
+    "conversationTopic": "What would you like to talk about?",
+    "conversationExample": "For example, discuss politics in English and explain your view on the electoral system.",
+    "conversationLevel": "Conversation level",
+    "conversationAuto": "Adapt to my profile and conversation",
     "intro": "Choose a course type and a goal. Each lesson builds on the last, with focused practice between lessons.",
     "goalExample": "For example, I want to do a job interview in English."
   },
@@ -1871,6 +1876,7 @@
     "save": "Save",
     "path": "Course type",
     "paths": {
+      "conversation": "Natural conversation",
       "comprehensive": "Comprehensive learning",
       "grammar": "Systematic grammar",
       "goal": "A practical goal"

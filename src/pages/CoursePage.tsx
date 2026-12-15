@@ -36,7 +36,7 @@ import {
   lessonLink,
   privateProgramLink,
   type Course,
-  type CoursePreferences,
+  type CourseDirection,
   type HomeworkSummary,
 } from "../lib/courses";
 import { getBilingualLanguageOptions } from "../lib/languages";
@@ -88,9 +88,10 @@ export function CoursePage() {
   const [courseToDelete, setCourseToDelete] = useState<Course | null>(null);
   const [message, setMessage] = useState("");
   const [editAnswerIndex, setEditAnswerIndex] = useState<number | null>(null);
-  const [direction, setDirection] = useState<
-    Pick<CoursePreferences, "path" | "goal">
-  >({ path: "goal", goal: "" });
+  const [direction, setDirection] = useState<CourseDirection>({
+    path: "goal",
+    goal: "",
+  });
   const [target, setTarget] = useState(
     requestedLanguage ||
       profile.languages[0]?.languageCode ||
@@ -199,7 +200,13 @@ export function CoursePage() {
     const goal = direction.goal.trim();
     if (!goal) return;
     void run(async () => {
-      const selection = { path: direction.path, goal };
+      const selection = {
+        path: direction.path,
+        goal,
+        ...(direction.path === "conversation" && direction.startingLevel
+          ? { startingLevel: direction.startingLevel }
+          : {}),
+      };
       const result = await courseApi.start({
         targetLanguageCode: target,
         supportLanguageCode: support,
@@ -267,6 +274,7 @@ export function CoursePage() {
     (v) => v.version === course.activeVersion,
   );
   const displayed = draft ?? active;
+  const conversationPlan = displayed?.preferences.path === "conversation";
   const reviewing = Boolean(
     course &&
     !resumeConversation &&
@@ -470,7 +478,11 @@ export function CoursePage() {
       ) : !course ? (
         <section className="course-hero course-welcome">
           <h2>{t("courses.welcomeTitle")}</h2>
-          <p>{t("courseStart.intro")}</p>
+          <p>
+            {t(direction.path === "conversation"
+              ? "courseStart.conversationIntro"
+              : "courseStart.intro")}
+          </p>
           <form
             className="course-start-form"
             onSubmit={(event) => {
@@ -861,25 +873,34 @@ export function CoursePage() {
                   {!draft && (
                     <details className="course-progress">
                       <summary>
-                        {t("courses.progressLabel", {
-                          count: course.progress.demonstrated,
-                          total: displayed.plan.units.reduce(
-                            (sum, unit) => sum + unit.lessons.length,
-                            0,
-                          ),
-                        })}
+                        {t(
+                          conversationPlan ? "courses.completedCount" : "courses.progressLabel",
+                          {
+                            count: conversationPlan
+                              ? course.progress.covered
+                              : course.progress.demonstrated,
+                            total: displayed.plan.units.reduce(
+                              (sum, unit) => sum + unit.lessons.length,
+                              0,
+                            ),
+                          },
+                        )}
                       </summary>
-                      <p>
-                        {t("courses.progressDetail", {
-                          covered: course.progress.covered,
-                          demonstrated: course.progress.demonstrated,
-                        })}
-                      </p>
-                      <p>{t("courses.retentionNote")}</p>
+                      {!conversationPlan && (
+                        <>
+                          <p>
+                            {t("courses.progressDetail", {
+                              covered: course.progress.covered,
+                              demonstrated: course.progress.demonstrated,
+                            })}
+                          </p>
+                          <p>{t("courses.retentionNote")}</p>
+                        </>
+                      )}
                     </details>
                   )}
                 </div>
-                {!draft && (
+                {!draft && !conversationPlan && (
                   <div
                     className="personal-map-word-preview"
                     lang={course.preferences.targetLanguageCode}
@@ -936,8 +957,10 @@ export function CoursePage() {
                 <CourseJourney
                   course={course}
                   units={displayed.plan.units}
-                  onWords={(unit) =>
-                    navigate(`/courses/${course.id}/units/${unit.key}/words`)
+                  onWords={
+                    conversationPlan
+                      ? undefined
+                      : (unit) => navigate(`/courses/${course.id}/units/${unit.key}/words`)
                   }
                 />
               )}
@@ -974,7 +997,7 @@ export function CoursePage() {
                           (e) =>
                             e.version === displayed.version &&
                             e.unitKey === unit.key &&
-                            e.independent,
+                            (conversationPlan ? e.covered : e.independent),
                         )
                         .map((e) => e.lessonIndex),
                     ).size;

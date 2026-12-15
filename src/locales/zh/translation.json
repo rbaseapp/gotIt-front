@@ -1728,6 +1728,11 @@
     "earlierLessons": "更早的课程"
   },
   "courseStart": {
+    "conversationIntro": "聊一聊你感兴趣的话题，偶尔得到简短纠正。每次见面都可以接着上一次的话题聊。",
+    "conversationTopic": "你想聊什么话题？",
+    "conversationExample": "例如，用英语讨论政治，并说说你对选举制度的看法。",
+    "conversationLevel": "对话水平",
+    "conversationAuto": "根据我的资料和对话调整",
     "intro": "选择课程类型和学习目标。每节课都会承接前一节课，课后也有针对性的练习。",
     "goalExample": "例如，我想用英语参加求职面试。"
   },
@@ -1825,6 +1830,7 @@
     "save": "保存",
     "path": "课程类型",
     "paths": {
+      "conversation": "自然对话",
       "comprehensive": "全面学习",
       "grammar": "系统语法",
       "goal": "实用目标"

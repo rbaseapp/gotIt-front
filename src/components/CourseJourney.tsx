@@ -12,9 +12,12 @@ export function CourseJourney({
 }: {
   course: Course;
   units: Unit[];
-  onWords: (unit: Unit) => void;
+  onWords?: (unit: Unit) => void;
 }) {
   const { t } = useTranslation();
+  const conversation =
+    course.versions.find((version) => version.version === course.activeVersion)
+      ?.preferences.path === "conversation";
   const [selected, setSelected] = useState<{ course: string; key: string }>();
   const current =
     units.find(
@@ -29,7 +32,7 @@ export function CourseJourney({
           (entry) =>
             entry.version === course.activeVersion &&
             entry.unitKey === key &&
-            entry.independent,
+            (conversation ? entry.covered : entry.independent),
         )
         .map((entry) => entry.lessonIndex),
     ).size;
@@ -63,13 +66,15 @@ export function CourseJourney({
         </select>
       </label>
       <div className="personal-map-mobile-links">
-        <button
-          className="button ghost"
-          type="button"
-          onClick={() => onWords(current)}
-        >
-          {t("ux.unitWords")}
-        </button>
+        {onWords && (
+          <button
+            className="button ghost"
+            type="button"
+            onClick={() => onWords(current)}
+          >
+            {t("ux.unitWords")}
+          </button>
+        )}
         <Link
           className="button ghost"
           to={`/history?course=${course.id}&view=lessons&language=${encodeURIComponent(course.preferences.targetLanguageCode)}`}
@@ -111,15 +116,19 @@ export function CourseJourney({
         >
           {t("accountUi.completedActivities", { count: completed })}
         </Link>
-        <h3>{t("structuredUi.inThisUnit")}</h3>
-        <button
-          className="button ghost"
-          type="button"
-          onClick={() => onWords(current)}
-        >
-          <BookOpen size={24} />
-          {t("ux.unitWords")}
-        </button>
+        {onWords && (
+          <>
+            <h3>{t("structuredUi.inThisUnit")}</h3>
+            <button
+              className="button ghost"
+              type="button"
+              onClick={() => onWords(current)}
+            >
+              <BookOpen size={24} />
+              {t("ux.unitWords")}
+            </button>
+          </>
+        )}
       </section>
       <section className="personal-journey">
         <h2>{t("accountUi.whereInPlan")}</h2>

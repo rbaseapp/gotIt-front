@@ -1728,6 +1728,11 @@
     "earlierLessons": "Frühere Stunden"
   },
   "courseStart": {
+    "conversationIntro": "Sprich über ein Thema, das dich interessiert, mit gelegentlichen kurzen Korrekturen. Knüpfe beim nächsten Treffen an das letzte Gespräch an.",
+    "conversationTopic": "Worüber möchtest du sprechen?",
+    "conversationExample": "Zum Beispiel auf Englisch über Politik sprechen und erklären, was du vom Wahlsystem hältst.",
+    "conversationLevel": "Gesprächsniveau",
+    "conversationAuto": "An mein Profil und das Gespräch anpassen",
     "intro": "Wähle eine Kursart und ein Ziel. Jede Stunde baut auf der vorherigen auf, mit gezielten Übungen dazwischen.",
     "goalExample": "Zum Beispiel: Ich möchte ein Bewerbungsgespräch auf Englisch führen."
   },
@@ -1825,6 +1830,7 @@
     "save": "Speichern",
     "path": "Kursart",
     "paths": {
+      "conversation": "Natürliches Gespräch",
       "comprehensive": "Umfassendes Lernen",
       "grammar": "Systematische Grammatik",
       "goal": "Praktisches Ziel"

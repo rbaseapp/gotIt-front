@@ -62,7 +62,7 @@ it("shows a concise teaching recap and links to available lesson review", async 
   ).toHaveAttribute("href", `/learn/session/smart?items=${itemId}`);
   expect(screen.getByRole("link", { name: "יומן השיעורים" })).toHaveAttribute(
     "href",
-    "/private-lesson?practice=free",
+    "/history?view=lessons&language=en",
   );
 });
 

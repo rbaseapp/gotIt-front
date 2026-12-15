@@ -845,14 +845,19 @@ export function PrivateLessonPage() {
   const lessonSupportLanguage = coursePreferences
     ? coursePreferences.supportLanguageCode
     : (unit?.supportLanguageCode ?? supportLanguage);
-  const lessonTeachingLanguage =
+  const naturalConversation = coursePreferences?.path === "conversation";
+  const startsWithSupport =
     coursePreferences?.absoluteBeginner ||
     unit?.level === "A1" ||
-    (!coursePreferences && lessonMode === "absolute_beginner")
-      ? "support"
-      : coursePreferences
-        ? courseTeachingLanguage
-        : teachingLanguage;
+    (!coursePreferences && lessonMode === "absolute_beginner");
+  const lessonTeachingLanguage =
+    naturalConversation
+      ? "target"
+      : startsWithSupport
+        ? "support"
+        : coursePreferences
+          ? courseTeachingLanguage
+          : teachingLanguage;
   const supportExplanationAvailable = Boolean(
     lessonSupportLanguage &&
     !sameBaseLanguage(lessonTargetLanguage, lessonSupportLanguage),
@@ -916,7 +921,7 @@ export function PrivateLessonPage() {
         // The first chat from the level check opens at once: no planned tasks, the teacher just talks.
         ...(quickChat
           ? { quickStart: true, ...(beginnerChat ? { beginner: true } : {}) }
-          : lessonSetup?.interactionCapabilities?.adaptiveLessons
+          : !naturalConversation && lessonSetup?.interactionCapabilities?.adaptiveLessons
             ? { interactionProtocol: "adaptive-v1" as const }
             : {}),
         interactionMode:
@@ -966,7 +971,7 @@ export function PrivateLessonPage() {
           ? {
               targetLanguageCode: coursePreferences!.targetLanguageCode,
               supportLanguageCode: coursePreferences!.supportLanguageCode,
-              lessonMode: coursePreferences!.absoluteBeginner
+              lessonMode: !naturalConversation && coursePreferences!.absoluteBeginner
                 ? ("absolute_beginner" as const)
                 : ("standard" as const),
             }
@@ -1738,9 +1743,16 @@ export function PrivateLessonPage() {
               )}
             </p>
           </div>
-          <span className="private-lesson-heading-icon" aria-hidden="true">
-            <Mic2 size={34} />
-          </span>
+          {phase === "setup" && !courseId && !firstChat ? (
+            <Link className="button secondary" to="/private-lesson">
+              <BookOpen size={17} aria-hidden="true" />
+              {t("lessonPrograms.backToPrograms")}
+            </Link>
+          ) : (
+            <span className="private-lesson-heading-icon" aria-hidden="true">
+              <Mic2 size={34} />
+            </span>
+          )}
         </section>
       )}
 
@@ -1924,17 +1936,17 @@ export function PrivateLessonPage() {
                     count: lessonDurationMinutes,
                   })}
                 </p>
-                <p dir="auto" lang={lessonTargetLanguage}>
-                  {courseData?.versions
-                    .find(
-                      (version) => version.version === courseData.activeVersion,
-                    )
-                    ?.plan.units.find(
-                      (unit) => unit.key === displayedCourseLesson?.unitKey,
-                    )
-                    ?.vocabulary.slice(0, 5)
-                    .join(" · ")}
-                </p>
+                {naturalConversation ? (
+                  <p>{t("courses.paths.conversation")}</p>
+                ) : (
+                  <p dir="auto" lang={lessonTargetLanguage}>
+                    {courseData?.versions
+                      .find((version) => version.version === courseData.activeVersion)
+                      ?.plan.units.find((unit) => unit.key === displayedCourseLesson?.unitKey)
+                      ?.vocabulary.slice(0, 5)
+                      .join(" · ")}
+                  </p>
+                )}
                 {courseError && (
                   <div className="course-error" role="alert">
                     <p>{courseError}</p>
@@ -2010,7 +2022,7 @@ export function PrivateLessonPage() {
                     </option>
                   </select>
                 </label>
-                {coursePreferences && !coursePreferences.absoluteBeginner && (
+                {coursePreferences && !naturalConversation && !coursePreferences.absoluteBeginner && (
                   <label className="field private-lesson-explanation-language">
                     <span>{t("privateLesson.mode.teachingLanguage")}</span>
                     <select
@@ -2050,14 +2062,16 @@ export function PrivateLessonPage() {
                   {t("accountUi.morePreferences")}
                 </Link>
               </section>
-              <button
-                type="button"
-                className="button secondary"
-                disabled={setupLoading || !displayedCourseLesson}
-                onClick={warmup}
-              >
-                {t("ux.warmup")}
-              </button>
+              {!naturalConversation && (
+                <button
+                  type="button"
+                  className="button secondary"
+                  disabled={setupLoading || !displayedCourseLesson}
+                  onClick={warmup}
+                >
+                  {t("ux.warmup")}
+                </button>
+              )}
               <p className="unit-lesson-privacy">
                 {t("privateLesson.privacy")}
               </p>

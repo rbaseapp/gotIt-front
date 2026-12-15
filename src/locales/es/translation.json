@@ -1728,6 +1728,11 @@
     "earlierLessons": "Clases anteriores"
   },
   "courseStart": {
+    "conversationIntro": "Habla sobre un tema que te interese, con alguna corrección breve. Retoma en cada sesión una idea de la conversación anterior.",
+    "conversationTopic": "¿De qué te gustaría hablar?",
+    "conversationExample": "Por ejemplo, hablar de política en inglés y explicar tu opinión sobre el sistema electoral.",
+    "conversationLevel": "Nivel de conversación",
+    "conversationAuto": "Adaptar a mi perfil y a la conversación",
     "intro": "Elige un tipo de curso y un objetivo. Cada clase continúa la anterior, con ejercicios específicos entre clases.",
     "goalExample": "Por ejemplo, quiero hacer una entrevista de trabajo en inglés."
   },
@@ -1825,6 +1830,7 @@
     "save": "Guardar",
     "path": "Tipo de curso",
     "paths": {
+      "conversation": "Conversación natural",
       "comprehensive": "Aprendizaje completo",
       "grammar": "Gramática sistemática",
       "goal": "Objetivo práctico"
