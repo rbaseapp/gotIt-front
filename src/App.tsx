@@ -533,7 +533,10 @@ export function PrivateLessonEntry({
         <p>{t("app.checkingAccess")}</p>
       </div>
     );
-  return preferLesson || (status && !hasEntitlement("practice.play")) ? (
+  const canUseCourses =
+    !status ||
+    (hasEntitlement("practice.play") && hasEntitlement("curriculum.access"));
+  return preferLesson || !canUseCourses ? (
     <TutorAccess>
       <PrivateLessonPage />
     </TutorAccess>

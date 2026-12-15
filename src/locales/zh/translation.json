@@ -1716,6 +1716,10 @@
     "cancelled": "Facebook 登录已取消，或未获得所需权限。",
     "retry": "重试"
   },
+  "courseStart": {
+    "intro": "选择课程类型和学习目标。每节课都会承接前一节课，课后也有针对性的练习。",
+    "goalExample": "例如，我想用英语参加求职面试。"
+  },
   "courses": {
     "eyebrow": "你的私人老师",
     "title": "清晰的学习路径，适合你的节奏",

@@ -3,10 +3,14 @@ import { Link } from "react-router-dom";
 import { BookOpen, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { courseApi, type Course, type HomeworkSummary } from "../lib/courses";
+import { useApp } from "../context/AppContext";
+import { selectedProgram } from "../lib/learningNavigation";
 import "../courses.css";
 
 export function CourseContinueCard() {
   const { t } = useTranslation();
+  const { user } = useApp();
+  const programId = selectedProgram(user);
   const [data, setData] = useState<{
     course: Course | null;
     homework: HomeworkSummary | null;
@@ -16,16 +20,23 @@ export function CourseContinueCard() {
     async function load() {
       try {
         const result = await courseApi.list();
-        if (live)
+        if (live) {
+          const course =
+            result.courses.find((item) => item.id === programId) ??
+            result.courses.find((item) => item.activeVersion !== null) ??
+            result.courses[0] ??
+            null;
           setData({
-            course:
-              result.courses.find((course) => course.activeVersion !== null) ??
-              result.courses[0] ??
-              null,
+            course,
             homework:
-              result.homework.find((item) => item.status !== "completed") ??
+              result.homework.find(
+                (item) =>
+                  item.status !== "completed" &&
+                  (!course || item.courseId === course.id),
+              ) ??
               null,
           });
+        }
       } catch {
         /* The main page remains available when courses cannot be loaded. */
       }
@@ -34,7 +45,7 @@ export function CourseContinueCard() {
     return () => {
       live = false;
     };
-  }, []);
+  }, [programId, user?.applicationId, user?.id]);
   if (!data || (!data.course && !data.homework)) return null;
   const assignment = data.homework;
   return (

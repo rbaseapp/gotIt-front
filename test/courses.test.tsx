@@ -12,6 +12,7 @@ import { CoursePage } from "../src/pages/CoursePage";
 import { HomeworkPage } from "../src/pages/HomeworkPage";
 import { recordVoice } from "../src/lib/voice";
 import { ApiError } from "../src/lib/api";
+import { chooseProgram } from "../src/lib/learningNavigation";
 import {
   fixtureCourse,
   fixtureHomework,
@@ -66,6 +67,7 @@ beforeEach(() => {
   vi.mocked(recordVoice).mockReset().mockResolvedValue("recorded-wav");
   mocks.translationLanguage = "he";
   sessionStorage.clear();
+  localStorage.clear();
   mocks.list.mockResolvedValue({ courses: [], homework: [], available: true });
   mocks.get.mockResolvedValue({ course: structuredClone(fixtureCourse) });
   mocks.transcribe.mockResolvedValue({ text: "I want to speak at work" });
@@ -392,14 +394,50 @@ describe("personal course experience", () => {
       await screen.findByText(course.reportedAvailability),
     ).toBeInTheDocument();
   });
-  it("starts with only a language pair and an invitation to talk, not a preferences form", async () => {
+  it("starts the interview with the user's chosen course type and goal", async () => {
+    const user = userEvent.setup();
+    mocks.start.mockResolvedValue({ course: fixtureCourse });
     renderRoute("/courses");
-    await screen.findByRole("button", { name: "בונים תוכנית עם המורה" });
+    const start = await screen.findByRole("button", { name: "בונים תוכנית עם המורה" });
     expect(screen.getAllByRole("combobox")).toHaveLength(2);
-    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(start).toBeDisabled();
     expect(screen.getByRole("link", { name: "שיחה חופשית" })).toHaveAttribute(
       "href",
       "/private-lesson?practice=free",
+    );
+    await user.click(screen.getByRole("radio", { name: "דקדוק שיטתי" }));
+    await user.type(screen.getByRole("textbox"), "להתראיין לעבודה באנגלית");
+    await user.click(start);
+    expect(mocks.start).toHaveBeenCalledWith(
+      expect.objectContaining({
+        targetLanguageCode: "en",
+        supportLanguageCode: "he",
+        direction: { path: "grammar", goal: "להתראיין לעבודה באנגלית" },
+      }),
+    );
+  });
+  it("resumes the selected course and offers practice from that course only", async () => {
+    const other = courseWithPlan(true);
+    const selected = courseWithPlan(true);
+    selected.id = "10000000-0000-4000-8000-000000000002";
+    chooseProgram(selected.id, { id: "test-user", applicationId: "demo" });
+    const practice = {
+      ...fixtureHomework,
+      id: "20000000-0000-4000-8000-000000000002",
+      courseId: selected.id,
+    };
+    mocks.list.mockResolvedValue({
+      courses: [other, selected],
+      homework: [fixtureHomework, practice],
+      available: true,
+    });
+    renderRoute("/courses");
+    expect(
+      await screen.findByRole("link", { name: "מתחילים את השיעור הבא" }),
+    ).toHaveAttribute("href", expect.stringContaining(`course=${selected.id}`));
+    expect(screen.getByRole("link", { name: "מתחילים לתרגל" })).toHaveAttribute(
+      "href",
+      `/homework/${practice.id}`,
     );
   });
   it("saves preference approval before generating the plan, then waits for a separate course approval", async () => {
@@ -624,6 +662,20 @@ describe("personal course experience", () => {
     );
     await user.click(screen.getByRole("button", { name: "למשימה הבאה" }));
     expect(screen.getByText("משימה 2 מתוך 2")).toBeInTheDocument();
+  });
+  it("offers the next server-selected lesson after finishing course practice", async () => {
+    const course = courseWithPlan(true);
+    const homework = structuredClone(fixtureHomework);
+    homework.status = "completed";
+    homework.completedCount = homework.taskCount;
+    for (const task of homework.tasks) task.done = true;
+    mocks.homework.mockResolvedValue({ homework });
+    mocks.get.mockResolvedValue({ course });
+    renderRoute(`/homework/${homework.id}`);
+    expect(
+      await screen.findByRole("link", { name: "מתחילים את השיעור הבא" }),
+    ).toHaveAttribute("href", expect.stringContaining(`course=${course.id}`));
+    expect(mocks.get).toHaveBeenCalledWith(homework.courseId);
   });
   it("repeats only a completed task and sends review mode without changing its original progress", async () => {
     const homework = structuredClone(fixtureHomework);

@@ -24,15 +24,17 @@ import {
   Trash2,
 } from "lucide-react";
 import { useApp } from "../context/AppContext";
-import { TeacherAvatar } from "../components/TeacherAvatar";
 import { CourseComposer, ReadAloud } from "../components/CourseComposer";
 import { CourseLiveInterview } from "../components/CourseLiveInterview";
 import { CourseJourney } from "../components/CourseJourney";
+import { CourseDirectionFields } from "../components/CourseDirectionFields";
+import { NextCourseCard } from "../components/NextCourseCard";
 import { Modal } from "../components/Modal";
 import {
   courseApi,
   lessonLink,
   type Course,
+  type CoursePreferences,
   type HomeworkSummary,
 } from "../lib/courses";
 import { getBilingualLanguageOptions } from "../lib/languages";
@@ -40,7 +42,7 @@ import { LanguageCombobox } from "../components/LanguageCombobox";
 import { PreferenceReview } from "../components/PreferenceReview";
 import { errorMessage } from "../lib/product";
 import { ApiError } from "../lib/api";
-import { chooseProgram } from "../lib/learningNavigation";
+import { chooseProgram, selectedProgram } from "../lib/learningNavigation";
 import "../courses.css";
 
 export function CoursePage() {
@@ -78,6 +80,9 @@ export function CoursePage() {
   const [courseToDelete, setCourseToDelete] = useState<Course | null>(null);
   const [message, setMessage] = useState("");
   const [editAnswerIndex, setEditAnswerIndex] = useState<number | null>(null);
+  const [direction, setDirection] = useState<
+    Pick<CoursePreferences, "path" | "goal">
+  >({ path: "goal", goal: "" });
   const [target, setTarget] = useState(
     searchParams.get("language") ||
       profile.languages[0]?.languageCode ||
@@ -183,11 +188,15 @@ export function CoursePage() {
     return result.course;
   }
   function start() {
+    const goal = direction.goal.trim();
+    if (!goal) return;
     void run(async () => {
+      const selection = { path: direction.path, goal };
       const result = await courseApi.start({
         targetLanguageCode: target,
         supportLanguageCode: support,
-        eventId: eventId(`start:${target}:${support}`),
+        direction: selection,
+        eventId: eventId(JSON.stringify(["start", target, support, selection])),
       });
       navigate(`/courses/${result.course.id}`);
     });
@@ -268,6 +277,14 @@ export function CoursePage() {
     (item) =>
       item.status !== "completed" && (!course || item.courseId === course.id),
   );
+  const savedProgram = selectedProgram(user);
+  const resumableCourses = courses.filter(
+    (item) => item.activeVersion !== null && item.nextLesson,
+  );
+  const resumeCourse =
+    resumableCourses.find((item) => item.id === savedProgram) ??
+    resumableCourses[0];
+  const showingSetup = !course && (creating || courses.length === 0);
 
   if (loading)
     return (
@@ -278,7 +295,7 @@ export function CoursePage() {
     );
   return (
     <div
-      className={`course-page${intake ? " course-intake" : active && !reviewing ? " personal-map" : " canonical-page"}`}
+      className={`course-page${intake ? " course-intake" : active && !reviewing ? " personal-map" : " canonical-page"}${showingSetup ? " course-setup" : ""}`}
       aria-busy={busy}
       data-figma-desktop={intake ? "43:2286" : active ? "43:2417" : undefined}
       data-figma-mobile={active ? "44:5113" : undefined}
@@ -316,12 +333,14 @@ export function CoursePage() {
                   {t("courses.newCourse")}
                 </button>
               )}
-              <Link
-                className="course-text-link"
-                to="/private-lesson?practice=free"
-              >
-                {t("courses.freePractice")}
-              </Link>
+              {!showingSetup && (
+                <Link
+                  className="course-text-link"
+                  to="/private-lesson?practice=free"
+                >
+                  {t("courses.freePractice")}
+                </Link>
+              )}
             </>
           )}
         </div>
@@ -340,6 +359,14 @@ export function CoursePage() {
       {!available && <p className="course-note">{t("courses.unavailable")}</p>}
       {!course && !creating && courses.length ? (
         <>
+          {resumeCourse && (
+            <NextCourseCard
+              course={resumeCourse}
+              practice={openHomework.find(
+                (item) => item.courseId === resumeCourse.id,
+              )}
+            />
+          )}
           <div className="course-language-groups">
             {courseGroups.map(([code, items]) => (
               <section
@@ -425,49 +452,66 @@ export function CoursePage() {
         </>
       ) : !course ? (
         <section className="course-hero course-welcome">
-          <div className="course-teacher">
-            <TeacherAvatar
-              variant="female"
-              activity="idle"
-              audioLevel={0}
-              active={false}
-              label={t("courses.teacher")}
-            />
-          </div>
-          <p className="course-kicker">{t("courses.welcomeKicker")}</p>
           <h2>{t("courses.welcomeTitle")}</h2>
-          <p>{t("courses.welcomeBody")}</p>
-          <div className="course-language-pair">
-            <label>
-              {t("courses.targetLanguage")}
-              <LanguageCombobox
-                value={target}
-                onChange={setTarget}
-                options={languageOptions}
-              />
-            </label>
-            <label>
-              {t("courses.supportLanguage")}
-              <LanguageCombobox
-                value={support}
-                onChange={setSupport}
-                options={languageOptions}
-              />
-            </label>
-          </div>
-          <button
-            className="button primary"
-            disabled={busy || !available}
-            onClick={start}
+          <p>{t("courseStart.intro")}</p>
+          <form
+            className="course-start-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              start();
+            }}
           >
-            {busy ? (
-              <LoaderCircle className="spin" size={18} />
-            ) : (
-              <MessageCircle size={18} />
-            )}
-            {t("courses.buildWithTeacher")}
-          </button>
-          <small>{t("courses.welcomeHint")}</small>
+            <CourseDirectionFields
+              direction={direction}
+              onChange={setDirection}
+              disabled={busy}
+            />
+            <div className="course-language-pair">
+              <label>
+                {t("courses.targetLanguage")}
+                <LanguageCombobox
+                  value={target}
+                  onChange={setTarget}
+                  options={languageOptions}
+                  disabled={busy}
+                />
+              </label>
+              <label>
+                {t("courses.supportLanguage")}
+                <LanguageCombobox
+                  value={support}
+                  onChange={setSupport}
+                  options={languageOptions}
+                  disabled={busy}
+                />
+              </label>
+            </div>
+            <div className="course-start-actions">
+              <button
+                type="submit"
+                className="button primary"
+                disabled={busy || !available || !direction.goal.trim()}
+              >
+                {busy ? (
+                  <LoaderCircle className="spin" size={18} aria-hidden="true" />
+                ) : (
+                  <MessageCircle size={18} aria-hidden="true" />
+                )}
+                {busy
+                  ? t("courses.teacherThinking")
+                  : t("courses.buildWithTeacher")}
+              </button>
+              <Link className="course-text-link" to="/courses">
+                {t("ux.allPrograms")}
+              </Link>
+              <Link
+                className="course-text-link"
+                to="/private-lesson?practice=free"
+              >
+                {t("courses.freePractice")}
+              </Link>
+            </div>
+          </form>
         </section>
       ) : (
         <>

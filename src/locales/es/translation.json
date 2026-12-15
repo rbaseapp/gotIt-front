@@ -1716,6 +1716,10 @@
     "logoutServerFailed": "Cerraste sesión en este dispositivo. No se pudo revocar la sesión del servidor; expirará según la política de Core.",
     "loadBeforeSave": "Carga el perfil antes de guardar cambios"
   },
+  "courseStart": {
+    "intro": "Elige un tipo de curso y un objetivo. Cada clase continúa la anterior, con ejercicios específicos entre clases.",
+    "goalExample": "Por ejemplo, quiero hacer una entrevista de trabajo en inglés."
+  },
   "courses": {
     "eyebrow": "TU PROFESOR PARTICULAR",
     "title": "Un camino claro, a tu ritmo",

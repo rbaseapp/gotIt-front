@@ -1716,6 +1716,10 @@
     "logoutServerFailed": "Vous vous êtes déconnecté sur cet appareil. La session serveur n'a pas pu être révoquée ; elle expirera selon la politique rbase Core.",
     "loadBeforeSave": "Charger le profil avant d'enregistrer les modifications"
   },
+  "courseStart": {
+    "intro": "Choisissez un type de parcours et un objectif. Chaque leçon s'appuie sur la précédente, avec des exercices ciblés entre les séances.",
+    "goalExample": "Par exemple, je veux passer un entretien d’embauche en anglais."
+  },
   "courses": {
     "eyebrow": "VOTRE PROFESSEUR PARTICULIER",
     "title": "Un parcours clair, à votre rythme",

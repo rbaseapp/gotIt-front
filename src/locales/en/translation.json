@@ -1762,6 +1762,10 @@
     "logoutServerFailed": "You have signed out on this device, but we could not fully end the sign-in session. Try signing in and out again when connected.",
     "loadBeforeSave": "Load the profile before saving changes"
   },
+  "courseStart": {
+    "intro": "Choose a course type and a goal. Each lesson builds on the last, with focused practice between lessons.",
+    "goalExample": "For example, I want to do a job interview in English."
+  },
   "courses": {
     "eyebrow": "YOUR PRIVATE TEACHER",
     "title": "A clear path, made for you",

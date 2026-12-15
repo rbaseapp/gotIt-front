@@ -248,6 +248,7 @@ export const courseApi = {
     targetLanguageCode: string;
     supportLanguageCode: string;
     eventId: string;
+    direction?: Pick<CoursePreferences, "path" | "goal">;
   }) => product(courseResponse, "courses/intake", "POST", input),
   command: (
     id: string,

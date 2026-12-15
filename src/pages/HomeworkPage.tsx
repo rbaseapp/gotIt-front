@@ -16,7 +16,12 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { CourseComposer, ReadAloud } from "../components/CourseComposer";
-import { courseApi, type Homework } from "../lib/courses";
+import {
+  courseApi,
+  lessonLink,
+  type Course,
+  type Homework,
+} from "../lib/courses";
 import { errorMessage } from "../lib/product";
 import { ApiError } from "../lib/api";
 import { useApp } from "../context/AppContext";
@@ -40,6 +45,10 @@ export function HomeworkPage() {
   const [busy, setBusy] = useState(false),
     [loading, setLoading] = useState(true),
     [error, setError] = useState("");
+  const [continuation, setContinuation] = useState<{
+    homeworkId: string;
+    course: Course;
+  } | null>(null);
   const lock = useRef(false),
     pending = useRef<{ key: string; eventId: string } | null>(null);
   const draftKey = `gotit.homework-draft:${user?.id ?? "anonymous"}:${homeworkId}`;
@@ -193,6 +202,28 @@ export function HomeworkPage() {
   const finished = Boolean(
     homework && homework.tasks.length && index >= homework.tasks.length,
   );
+  const courseId = finished && !reviewMode ? homework?.courseId : null;
+  useEffect(() => {
+    if (!courseId) return;
+    let current = true;
+    void courseApi.get(courseId).then(
+      ({ course }) => {
+        if (current) setContinuation({ homeworkId, course });
+      },
+      () => {
+        if (current) setContinuation(null);
+      },
+    );
+    return () => {
+      current = false;
+    };
+  }, [courseId, homeworkId]);
+  const nextCourse =
+    continuation?.homeworkId === homeworkId ? continuation.course : null;
+  const courseToContinue =
+    nextCourse && nextCourse.id === courseId && nextCourse.nextLesson
+      ? nextCourse
+      : null;
   const independent =
     homework?.tasks.filter((item) => item.attempts.some((a) => a.independent))
       .length ?? 0;
@@ -244,7 +275,20 @@ export function HomeworkPage() {
             </p>
           )}
           <p className="course-note">{t("courses.homeworkContinuation")}</p>
-          <Link className="button primary" to={back}>
+          {courseToContinue && (
+            <Link className="button primary" to={lessonLink(courseToContinue)}>
+              {t("courses.startNextLesson")}
+              <ArrowRight
+                size={17}
+                className="directional-arrow"
+                aria-hidden="true"
+              />
+            </Link>
+          )}
+          <Link
+            className={courseToContinue ? "course-text-link" : "button primary"}
+            to={back}
+          >
             {t(backLabel)}
             <ArrowRight size={17} className="directional-arrow" />
           </Link>
@@ -537,7 +581,9 @@ export function LessonHomeworkCard({ lessonId }: { lessonId: string }) {
         {t(
           homework.status === "completed"
             ? "courses.viewResults"
-            : "courses.practiceNow",
+            : homework.completedCount
+              ? "courses.resumeHomework"
+              : "courses.practiceNow",
         )}
         <ArrowRight size={16} className="directional-arrow" />
       </span>
