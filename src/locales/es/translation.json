@@ -1716,6 +1716,17 @@
     "logoutServerFailed": "Cerraste sesión en este dispositivo. No se pudo revocar la sesión del servidor; expirará según la política de Core.",
     "loadBeforeSave": "Carga el perfil antes de guardar cambios"
   },
+  "lessonPrograms": {
+    "title": "Clases particulares",
+    "description": "Programas de clases adaptados a tus objetivos",
+    "newProgram": "Nuevo programa de clases",
+    "emptyTitle": "Todavía no tienes programas de clases",
+    "emptyDescription": "Elige un idioma y un objetivo. Tu profesor preparará una serie de clases y ejercicios para ti.",
+    "backToPrograms": "Todos los programas de clases",
+    "plan": "Plan de clases",
+    "latestLessons": "Clases recientes",
+    "earlierLessons": "Clases anteriores"
+  },
   "courseStart": {
     "intro": "Elige un tipo de curso y un objetivo. Cada clase continúa la anterior, con ejercicios específicos entre clases.",
     "goalExample": "Por ejemplo, quiero hacer una entrevista de trabajo en inglés."

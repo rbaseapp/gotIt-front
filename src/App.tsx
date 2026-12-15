@@ -8,16 +8,18 @@ const DevMyWordsPage = lazy(() =>
 import { LoaderCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useApp } from "./context/AppContext";
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
 import { AppShell } from "./components/AppShell";
 import { dashboardDesignEnabled } from "./lib/dashboardDesign";
 import { practiceDesignEnabled } from "./lib/practiceDesign";
+import { opensSinglePrivateLesson } from "./lib/appNavigation";
 import { useFeedback } from "./components/Feedback";
 import { AuthPage } from "./pages/AuthPage";
 import { OnboardingClaimGate } from "./components/onboarding/OnboardingClaimGate";
 import { FirstRunGate } from "./components/onboarding/FirstRunGate";
 import {
   CurriculumAccess,
+  LockedFeature,
   PreviewBanner,
   TutorAccess,
 } from "./components/onboarding/Gates";
@@ -125,6 +127,11 @@ const BillingCheckoutPage = lazy(() =>
 const PrivateLessonPage = lazy(() =>
   import("./pages/PrivateLessonPage").then((m) => ({
     default: m.PrivateLessonPage,
+  })),
+);
+const PrivateLessonProgramsPage = lazy(() =>
+  import("./pages/PrivateLessonProgramsPage").then((m) => ({
+    default: m.PrivateLessonProgramsPage,
   })),
 );
 const CourseUnitWordsPage = lazy(() =>
@@ -395,15 +402,7 @@ export default function App() {
                         element={
                           mode === "live" ? (
                             <PrivateLessonEntry
-                              preferLesson={
-                                location.search.includes("course=") ||
-                                location.search.includes("pack=") ||
-                                new URLSearchParams(location.search).has(
-                                  "curriculum",
-                                ) ||
-                                location.search.includes("practice=free") ||
-                                location.search.includes("view=")
-                              }
+                              preferLesson={opensSinglePrivateLesson(location.search)}
                             />
                           ) : (
                             <Navigate to="/learn" replace />
@@ -525,6 +524,7 @@ export function PrivateLessonEntry({
   preferLesson: boolean;
 }) {
   const { t } = useTranslation();
+  const [params] = useSearchParams();
   const { status, loading, hasEntitlement } = useSubscription();
   if (loading)
     return (
@@ -536,13 +536,15 @@ export function PrivateLessonEntry({
   const canUseCourses =
     !status ||
     (hasEntitlement("practice.play") && hasEntitlement("curriculum.access"));
-  return preferLesson || !canUseCourses ? (
-    <TutorAccess>
-      <PrivateLessonPage />
-    </TutorAccess>
-  ) : (
-    <CoursePage />
-  );
+  const creatingProgram = params.get("new") === "1";
+  if (preferLesson || (!canUseCourses && !creatingProgram && !params.has("program")))
+    return (
+      <TutorAccess>
+        <PrivateLessonPage />
+      </TutorAccess>
+    );
+  if (!canUseCourses) return <LockedFeature kind="courses" />;
+  return creatingProgram ? <CoursePage /> : <PrivateLessonProgramsPage />;
 }
 
 function LiveGameAccess({ children }: { children: React.ReactNode }) {

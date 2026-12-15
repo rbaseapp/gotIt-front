@@ -37,3 +37,14 @@ export const topbarNavigation = [
   const item = byRoute.get(route);
   return item ? [item] : [];
 });
+
+export function opensSinglePrivateLesson(search: string) {
+  const params = new URLSearchParams(search);
+  return (
+    params.has("course") ||
+    params.has("pack") ||
+    params.has("curriculum") ||
+    params.get("practice") === "free" ||
+    params.has("view")
+  );
+}

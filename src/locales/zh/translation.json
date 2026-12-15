@@ -1716,6 +1716,17 @@
     "cancelled": "Facebook 登录已取消，或未获得所需权限。",
     "retry": "重试"
   },
+  "lessonPrograms": {
+    "title": "一对一课程",
+    "description": "围绕你的目标制定的课程计划",
+    "newProgram": "新建课程计划",
+    "emptyTitle": "还没有课程计划",
+    "emptyDescription": "选择语言和学习目标，老师会为你安排一系列课程和练习。",
+    "backToPrograms": "所有课程计划",
+    "plan": "课程大纲",
+    "latestLessons": "最近的课程",
+    "earlierLessons": "更早的课程"
+  },
   "courseStart": {
     "intro": "选择课程类型和学习目标。每节课都会承接前一节课，课后也有针对性的练习。",
     "goalExample": "例如，我想用英语参加求职面试。"

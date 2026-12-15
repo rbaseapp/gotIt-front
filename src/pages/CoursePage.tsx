@@ -5,6 +5,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import {
   Link,
+  useLocation,
   useNavigate,
   useParams,
   useSearchParams,
@@ -33,6 +34,7 @@ import { Modal } from "../components/Modal";
 import {
   courseApi,
   lessonLink,
+  privateProgramLink,
   type Course,
   type CoursePreferences,
   type HomeworkSummary,
@@ -42,7 +44,7 @@ import { LanguageCombobox } from "../components/LanguageCombobox";
 import { PreferenceReview } from "../components/PreferenceReview";
 import { errorMessage } from "../lib/product";
 import { ApiError } from "../lib/api";
-import { chooseProgram, selectedProgram } from "../lib/learningNavigation";
+import { chooseProgram, learningReturn, selectedProgram } from "../lib/learningNavigation";
 import "../courses.css";
 
 export function CoursePage() {
@@ -56,6 +58,11 @@ export function CoursePage() {
   const { courseId } = useParams();
   const [searchParams] = useSearchParams();
   const newCourse = searchParams.get("new") === "1";
+  const location = useLocation();
+  const privateLessonSetup = newCourse && location.pathname === "/private-lesson";
+  const backTo = privateLessonSetup
+    ? "/private-lesson"
+    : learningReturn(searchParams.get("return"), "/courses");
   const requestedLanguage = searchParams.get("language") || undefined;
   const navigate = useNavigate();
   const [courses, setCourses] = useState<Course[]>([]),
@@ -199,7 +206,12 @@ export function CoursePage() {
         direction: selection,
         eventId: eventId(JSON.stringify(["start", target, support, selection])),
       });
-      navigate(`/courses/${result.course.id}`);
+      const destination = `/courses/${result.course.id}`;
+      navigate(
+        privateLessonSetup
+          ? `${destination}?${new URLSearchParams({ return: privateProgramLink(result.course.id) })}`
+          : destination,
+      );
     });
   }
   function deleteSelectedCourse() {
@@ -323,8 +335,8 @@ export function CoursePage() {
         </div>
         <div className="course-heading-actions">
           {course ? (
-            <Link className="course-text-link" to="/courses">
-              {t("courses.allCourses")}
+            <Link className="course-text-link" to={backTo}>
+              {t(searchParams.has("return") ? "common.back" : "courses.allCourses")}
             </Link>
           ) : (
             <>
@@ -506,8 +518,8 @@ export function CoursePage() {
                   ? t("courses.teacherThinking")
                   : t("courses.buildWithTeacher")}
               </button>
-              <Link className="course-text-link" to="/courses">
-                {t("ux.allPrograms")}
+              <Link className="course-text-link" to={backTo}>
+                {t(privateLessonSetup ? "lessonPrograms.backToPrograms" : "ux.allPrograms")}
               </Link>
               <Link
                 className="course-text-link"
@@ -1173,7 +1185,7 @@ export function CoursePage() {
               </Modal>
               <Link
                 className="button ghost"
-                to={`/history?course=${course.id}`}
+                to={privateProgramLink(course.id)}
               >
                 {t("ux.history")}
               </Link>

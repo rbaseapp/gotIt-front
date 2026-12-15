@@ -184,6 +184,8 @@ for (const viewport of [
     if (viewport.width === 390) {
       await lesson.click();
       await expect(page).toHaveURL(/\/private-lesson$/);
+      await page.getByRole("link", { name: "תוכנית שיעורים חדשה" }).click();
+      await expect(page).toHaveURL(/\/private-lesson\?new=1$/);
       await expect(
         page.getByRole("button", { name: "בונים תוכנית עם המורה" }),
       ).toBeVisible();

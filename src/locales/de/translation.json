@@ -1716,6 +1716,17 @@
     "logoutServerFailed": "Du hast dich auf diesem Gerät abgemeldet. Die Serversitzung konnte nicht widerrufen werden; sie läuft nach der Core-Richtlinie ab.",
     "loadBeforeSave": "Lade das Profil, bevor du Änderungen speicherst"
   },
+  "lessonPrograms": {
+    "title": "Privatunterricht",
+    "description": "Unterrichtsprogramme für deine Ziele",
+    "newProgram": "Neues Unterrichtsprogramm",
+    "emptyTitle": "Noch keine Unterrichtsprogramme",
+    "emptyDescription": "Wähle eine Sprache und ein Ziel. Deine Lehrkraft erstellt eine Reihe passender Stunden und Übungen für dich.",
+    "backToPrograms": "Alle Unterrichtsprogramme",
+    "plan": "Unterrichtsplan",
+    "latestLessons": "Neueste Stunden",
+    "earlierLessons": "Frühere Stunden"
+  },
   "courseStart": {
     "intro": "Wähle eine Kursart und ein Ziel. Jede Stunde baut auf der vorherigen auf, mit gezielten Übungen dazwischen.",
     "goalExample": "Zum Beispiel: Ich möchte ein Bewerbungsgespräch auf Englisch führen."

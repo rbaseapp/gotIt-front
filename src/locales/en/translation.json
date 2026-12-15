@@ -1762,6 +1762,17 @@
     "logoutServerFailed": "You have signed out on this device, but we could not fully end the sign-in session. Try signing in and out again when connected.",
     "loadBeforeSave": "Load the profile before saving changes"
   },
+  "lessonPrograms": {
+    "title": "Private lessons",
+    "description": "Lesson programs built around your goals",
+    "newProgram": "New lesson program",
+    "emptyTitle": "No lesson programs yet",
+    "emptyDescription": "Choose a language and a goal. Your teacher will create a series of lessons and exercises for you.",
+    "backToPrograms": "All lesson programs",
+    "plan": "Lesson plan",
+    "latestLessons": "Latest lessons",
+    "earlierLessons": "Earlier lessons"
+  },
   "courseStart": {
     "intro": "Choose a course type and a goal. Each lesson builds on the last, with focused practice between lessons.",
     "goalExample": "For example, I want to do a job interview in English."

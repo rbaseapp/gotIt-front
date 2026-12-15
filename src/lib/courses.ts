@@ -234,7 +234,7 @@ export const courseApi = {
       }),
       "courses",
     ),
-  get: (id: string) => product(courseResponse, `courses/${id}`),
+  get: (id: string) => product(courseResponse, `courses/${encodeURIComponent(id)}`),
   useTemplate: (id:string,eventId:string) => product(courseResponse,`courses/templates/${id}/use`,'POST',{eventId}),
   unitWords: (id: string, unitKey: string) =>
     product(
@@ -276,4 +276,8 @@ export function lessonLink(
     ? `&version=${selection.version}&unit=${encodeURIComponent(selection.unitKey)}&lesson=${selection.lessonIndex}`
     : "";
   return `/private-lesson?course=${course.id}&language=${encodeURIComponent(preferences.targetLanguageCode)}${suffix}`;
+}
+
+export function privateProgramLink(courseId: string) {
+  return `/private-lesson?${new URLSearchParams({ program: courseId })}`;
 }

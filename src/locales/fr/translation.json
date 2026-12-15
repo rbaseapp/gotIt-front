@@ -1716,6 +1716,17 @@
     "logoutServerFailed": "Vous vous êtes déconnecté sur cet appareil. La session serveur n'a pas pu être révoquée ; elle expirera selon la politique rbase Core.",
     "loadBeforeSave": "Charger le profil avant d'enregistrer les modifications"
   },
+  "lessonPrograms": {
+    "title": "Cours particuliers",
+    "description": "Des programmes de cours adaptés à vos objectifs",
+    "newProgram": "Nouveau programme de cours",
+    "emptyTitle": "Aucun programme de cours pour le moment",
+    "emptyDescription": "Choisissez une langue et un objectif. Votre professeur préparera une série de cours et d’exercices pour vous.",
+    "backToPrograms": "Tous les programmes de cours",
+    "plan": "Plan des cours",
+    "latestLessons": "Cours récents",
+    "earlierLessons": "Cours précédents"
+  },
   "courseStart": {
     "intro": "Choisissez un type de parcours et un objectif. Chaque leçon s'appuie sur la précédente, avec des exercices ciblés entre les séances.",
     "goalExample": "Par exemple, je veux passer un entretien d’embauche en anglais."

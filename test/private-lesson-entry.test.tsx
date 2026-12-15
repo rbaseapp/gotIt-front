@@ -34,6 +34,9 @@ vi.mock("../src/pages/PrivateLessonPage", () => ({
 vi.mock("../src/pages/CoursePage", () => ({
   CoursePage: () => <div>Course page</div>,
 }));
+vi.mock("../src/pages/PrivateLessonProgramsPage", () => ({
+  PrivateLessonProgramsPage: () => <div>Lesson programs</div>,
+}));
 
 beforeEach(() => {
   state.paid = false;
@@ -51,7 +54,7 @@ it("shows the locked card instead of the tutor for a free learner", async () => 
   expect(screen.queryByText("Voice tutor page")).not.toBeInTheDocument();
 });
 
-it("keeps the course landing page for Pro and respects explicit lesson links", async () => {
+it("opens the private lesson programs for Pro and respects explicit lesson links", async () => {
   state.paid = true;
   const view = render(
     <MemoryRouter>
@@ -60,7 +63,7 @@ it("keeps the course landing page for Pro and respects explicit lesson links", a
       </Suspense>
     </MemoryRouter>,
   );
-  expect(await screen.findByText("Course page")).toBeInTheDocument();
+  expect(await screen.findByText("Lesson programs")).toBeInTheDocument();
   view.rerender(
     <MemoryRouter>
       <Suspense>
@@ -69,6 +72,16 @@ it("keeps the course landing page for Pro and respects explicit lesson links", a
     </MemoryRouter>,
   );
   expect(await screen.findByText("Voice tutor page")).toBeInTheDocument();
+});
+
+it("opens the existing personal course setup when the learner starts a program", async () => {
+  state.paid = true;
+  render(
+    <MemoryRouter initialEntries={["/private-lesson?new=1"]}>
+      <App />
+    </MemoryRouter>,
+  );
+  expect(await screen.findByText("Course page")).toBeInTheDocument();
 });
 
 it.each(["P01-L1", "P01-L2", "C101-L1"])(

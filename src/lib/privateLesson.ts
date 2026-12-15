@@ -639,14 +639,32 @@ export function listPrivateLessons(
   packId?: string,
   targetLanguageCode?: string,
 ) {
+  return listPrivateLessonPage(limit, { courseId, packId, targetLanguageCode }).then(
+    (result) => result.lessons,
+  );
+}
+
+export function listPrivateLessonPage(
+  limit: number,
+  {
+    courseId,
+    packId,
+    targetLanguageCode,
+    cursor,
+  }: { courseId?: string; packId?: string; targetLanguageCode?: string; cursor?: string },
+) {
   const query = new URLSearchParams({ limit: String(limit) });
   if (courseId) query.set("courseId", courseId);
   if (packId) query.set("packId", packId);
   if (targetLanguageCode) query.set("targetLanguageCode", targetLanguageCode);
+  if (cursor) query.set("cursor", cursor);
   return product(
-    z.object({ lessons: z.array(savedPrivateLessonSchema) }),
+    z.object({
+      lessons: z.array(savedPrivateLessonSchema),
+      nextCursor: uuid.nullable().default(null),
+    }),
     `private-lessons?${query}`,
-  ).then((result) => result.lessons);
+  );
 }
 
 export function getPrivateLessonSetup(targetLanguageCode: string) {

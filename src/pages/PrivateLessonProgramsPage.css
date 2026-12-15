@@ -1,0 +1,241 @@
+.lesson-programs-page {
+  width: min(100%, 1060px);
+  padding-block-start: clamp(18px, 4vw, 44px);
+}
+
+.lesson-programs-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block-end: 28px;
+}
+
+.lesson-programs-heading > div {
+  min-width: 0;
+}
+
+.lesson-programs-heading h1 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 37px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.lesson-programs-heading p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.lesson-programs-heading > .button,
+.lesson-programs-free,
+.lesson-program-history-pages > .button {
+  min-height: 44px;
+}
+
+.lesson-programs-grid,
+.lesson-program-history-list {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lesson-programs-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+}
+
+.lesson-program-card,
+.lesson-programs-empty,
+.lesson-program-history-list > li {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.lesson-program-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 20px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lesson-program-card:hover {
+  border-color: var(--green);
+}
+
+.lesson-program-card:focus-visible,
+.lesson-program-history-toggle:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.lesson-program-card-meta,
+.lesson-program-card-footer,
+.lesson-program-language {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lesson-program-card-meta,
+.lesson-program-card-footer {
+  justify-content: space-between;
+}
+
+.lesson-program-card-meta {
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.lesson-program-language {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--ink);
+}
+
+.lesson-program-language .pg-flag {
+  width: 18px;
+  border-radius: 2px;
+}
+
+.lesson-program-card h2,
+.lesson-program-card p {
+  margin: 0;
+}
+
+.lesson-program-card h2 {
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.lesson-program-card p,
+.lesson-program-card-footer small,
+.lesson-program-history-title small {
+  color: var(--muted);
+}
+
+.lesson-program-card-footer {
+  margin-block-start: auto;
+}
+
+.lesson-program-card-footer > span {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+}
+
+.lesson-program-card-footer progress {
+  width: min(100%, 215px);
+  height: 8px;
+  accent-color: var(--green);
+}
+
+.lesson-programs-empty {
+  padding: clamp(22px, 5vw, 44px);
+  background: var(--green-soft);
+}
+
+.lesson-programs-empty h2,
+.lesson-programs-empty p {
+  margin: 8px 0 0;
+}
+
+.lesson-programs-free {
+  margin-block-start: 18px;
+}
+
+.lesson-programs-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-block-end: 12px;
+}
+
+.lesson-programs-back .directional-arrow {
+  rotate: 180deg;
+}
+
+.lesson-program-history-toggle {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.lesson-program-history-toggle:hover {
+  background: var(--green-soft);
+}
+
+.lesson-program-history-toggle[aria-expanded="true"] > svg {
+  rotate: 180deg;
+}
+
+.lesson-program-history-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--green-soft);
+}
+
+.lesson-program-history-title {
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.lesson-program-history-detail:not([hidden]) {
+  display: grid;
+  gap: 18px;
+  padding: 18px clamp(14px, 4vw, 32px);
+  border-block-start: 1px solid var(--line);
+}
+
+.lesson-program-history-detail :is(h3, p, ul) {
+  margin: 0;
+}
+
+.lesson-program-history-detail h3 {
+  margin-block-end: 5px;
+  font-size: 1rem;
+}
+
+.lesson-program-history-detail ul {
+  padding-inline-start: 20px;
+}
+
+.lesson-program-history-detail li + li {
+  margin-block-start: 6px;
+}
+
+.lesson-program-history-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 16px;
+}
+
+@media (max-width: 480px) {
+  .lesson-programs-heading > .button {
+    width: 100%;
+  }
+}

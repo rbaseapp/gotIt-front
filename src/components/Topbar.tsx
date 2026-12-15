@@ -4,7 +4,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useApp } from "../context/AppContext";
 import { learningReturn } from "../lib/learningNavigation";
-import { topbarNavigation } from "../lib/appNavigation";
+import { opensSinglePrivateLesson, topbarNavigation } from "../lib/appNavigation";
 import { useTopbarAssessment } from "../lib/useTopbarAssessment";
 import { Logo } from "./Logo";
 import { TopbarAccountMenu } from "./TopbarAccountMenu";
@@ -134,6 +134,9 @@ export function Topbar({
 export function LearningBackLink() {
   const { t } = useTranslation();
   const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  const fromLessonPrograms =
+    location.pathname === "/private-lesson" && !opensSinglePrivateLesson(location.search);
   return (
     <Link
       className="button ghost focus-back"
@@ -141,13 +144,13 @@ export function LearningBackLink() {
         location.pathname === "/achievements"
           ? "/account"
           : learningReturn(
-              new URLSearchParams(location.search).get("return"),
-              "/courses",
+              params.get("return"),
+              fromLessonPrograms ? "/dashboard" : "/courses",
             )
       }
     >
       {t(
-        new URLSearchParams(location.search).has("pack")
+        params.has("pack")
           ? "common.back"
           : "ux.backHome",
       )}

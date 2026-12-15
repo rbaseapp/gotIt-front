@@ -196,7 +196,9 @@ export function HomeworkPage() {
         : "/courses",
   );
   const backLabel =
-    homework?.packId || params.has("return")
+    back.startsWith("/private-lesson?program=")
+      ? "common.back"
+      : homework?.packId || params.has("return")
       ? "unitMap.backToMap"
       : "courses.backToCourse";
   const finished = Boolean(
@@ -534,7 +536,7 @@ export function HomeworkPage() {
   );
 }
 
-export function LessonHomeworkCard({ lessonId }: { lessonId: string }) {
+export function LessonHomeworkCard({ lessonId, returnTo }: { lessonId: string; returnTo?: string }) {
   const { t } = useTranslation();
   const [homework, setHomework] = useState<Homework | null>(null);
   const [error, setError] = useState("");
@@ -569,7 +571,10 @@ export function LessonHomeworkCard({ lessonId }: { lessonId: string }) {
     );
   if (!homework) return null;
   return (
-    <Link className="lesson-homework-card" to={`/homework/${lessonId}`}>
+    <Link
+      className="lesson-homework-card"
+      to={`/homework/${homework.id}${returnTo ? `?${new URLSearchParams({ return: returnTo })}` : ""}`}
+    >
       <span className="course-homework-icon">
         <BookOpen size={22} />
       </span>

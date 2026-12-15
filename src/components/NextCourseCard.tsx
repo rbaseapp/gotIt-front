@@ -6,9 +6,11 @@ import { lessonLink, type Course, type HomeworkSummary } from "../lib/courses";
 export function NextCourseCard({
   course,
   practice,
+  returnTo,
 }: {
   course: Course;
   practice?: HomeworkSummary;
+  returnTo?: string;
 }) {
   const { t } = useTranslation();
   const active = course.versions.find(
@@ -16,6 +18,9 @@ export function NextCourseCard({
   );
   const next = course.nextLesson;
   if (!active || !next) return null;
+  const returnQuery = returnTo
+    ? new URLSearchParams({ return: returnTo }).toString()
+    : "";
 
   return (
     <section className="course-hero course-next-card">
@@ -28,7 +33,10 @@ export function NextCourseCard({
         <p dir="auto">{next.objective}</p>
       </div>
       <div className="course-next-actions">
-        <Link className="button primary" to={lessonLink(course)}>
+        <Link
+          className="button primary"
+          to={lessonLink(course) + (returnQuery ? `&${returnQuery}` : "")}
+        >
           <Mic2 size={18} aria-hidden="true" />
           {t("courses.startNextLesson")}
           <ArrowRight
@@ -38,7 +46,10 @@ export function NextCourseCard({
           />
         </Link>
         {practice && (
-          <Link className="button secondary" to={`/homework/${practice.id}`}>
+          <Link
+            className="button secondary"
+            to={`/homework/${practice.id}${returnQuery ? `?${returnQuery}` : ""}`}
+          >
             <BookOpen size={18} aria-hidden="true" />
             {t(
               practice.completedCount
