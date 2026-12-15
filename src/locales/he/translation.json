@@ -1,4 +1,14 @@
 {
+  "curriculumReading": {
+    "title": "מאמרים במסלול",
+    "minutes": "{{count}} דקות",
+    "after": "אחרי {{stage}}",
+    "recommended": "מומלץ להשלים תחילה את השלב הקודם.",
+    "questions": "שאלות מנחות לקריאה",
+    "completed": "נקרא",
+    "saving": "שומר…",
+    "markRead": "סיימתי לקרוא"
+  },
   "meta": {
     "title": "GotIt — פשוט לזכור",
     "description": "GotIt הופכת מילים שפגשת בדרך לתרגול אישי, חכם וקצר."
@@ -760,6 +770,8 @@
     "back": "חזרה לעמוד המנוי"
   },
   "billing": {
+    "adminAccess": "גישת מנהל",
+    "unlimitedAccess": "כל יכולות PRO ללא הגבלת שימוש",
     "paymentComplete": "התשלום הושלם. התוכנית ודקות השיעור מתעדכנות בחשבון.",
     "noPaddlePrice": "לא ניתן לטעון את מחיר המנוי כרגע. נסו שוב מאוחר יותר.",
     "priceLoadFailed": "לא ניתן לטעון את המחיר המקומי כרגע.",
@@ -1627,7 +1639,12 @@
     "EMAIL_VERIFICATION_REQUIRED": "יש לאמת את האימייל לפני הכניסה.",
     "EMAIL_CODE_INVALID": "הקוד שגוי, פג תוקף או שכבר נוצל. יש לבקש קוד חדש.",
     "EMAIL_RATE_LIMITED": "יותר מדי בקשות. יש להמתין לפני ניסיון נוסף.",
-    "EMAIL_DELIVERY_UNAVAILABLE": "שליחת האימייל אינה זמינה כרגע. יש לנסות שוב מאוחר יותר."
+    "EMAIL_DELIVERY_UNAVAILABLE": "שליחת האימייל אינה זמינה כרגע. יש לנסות שוב מאוחר יותר.",
+    "PRIVATE_LESSON_PLAN_INSUFFICIENT": "לא ניתן היה להכין מספיק פעילויות מגוונות לשיעור. אפשר לנסות שוב מאוחר יותר.",
+    "PRIVATE_LESSON_ACTIVITY_UNAVAILABLE": "פעילויות השיעור אינן זמינות כרגע.",
+    "PRIVATE_LESSON_ACTIVITY_CONFLICT": "השיעור השתנה. יש לטעון את הפעילות העדכנית.",
+    "PRIVATE_LESSON_ACTIVITY_EXPIRED": "תוקף נתוני השיעור הזמניים פג.",
+    "PRIVATE_LESSON_ACTIVITY_LIMIT": "השיעור הגיע למגבלת הפעילויות. יש לסיים ולשמור אותו."
   },
   "validation": {
     "skills": "יש לבחור לפחות כישור אחד, ללא כפילויות.",
@@ -1829,6 +1846,17 @@
     "changeWithTeacher": "רוצה לשנות משהו עם המורה",
     "goal": "המטרה שלך",
     "editGoal": "עריכת המטרה",
+    "editPreference": "עריכת {{field}}",
+    "startingLevel": "רמת פתיחה",
+    "absoluteBeginner": "מתחילים מאפס",
+    "minutesPerLesson": "דקות לשיעור",
+    "minuteCount": "{{count}} דקות",
+    "daysPerWeek": "ימים בשבוע",
+    "ageGroup": "קבוצת גיל",
+    "readingComfort": "נוחות בקריאה",
+    "notSpecified": "טרם צוין",
+    "listLimit": "פריט אחד בכל שורה; עד {{count}} פריטים, {{length}} תווים לפריט.",
+    "targetLanguageLocked": "כדי ללמוד שפה אחרת, אפשר לפתוח קורס חדש.",
     "save": "שמירה",
     "path": "סוג המסלול",
     "paths": {
@@ -2088,7 +2116,9 @@
     "moreGamesHelp": "גרירה או בחירה בלחיצה, כרטיסיות, איות והגייה",
     "previousExample": "מה אמרנו קודם",
     "fullInstruction": "להוראה המלאה",
-    "voiceSample": "דוגמת קול באנגלית · מורה AI"
+    "voiceSample": "דוגמת קול באנגלית · מורה AI",
+    "activitiesFinished": "הפעילויות הזמינות הסתיימו. אפשר לסיים ולשמור את השיעור.",
+    "activityCaption": "פעילות {{count}} · {{title}}"
   },
   "structuredUi": {
     "mapTitle": "מפת הלימוד שלי",
@@ -2550,5 +2580,29 @@
       "travel": "טיולים",
       "food": "אוכל"
     }
+  },
+  "pathChoices": {
+    "skipUnit": "דלג על היחידה",
+    "restoreUnit": "החזר את היחידה למסלול",
+    "help": "אפשר להתחיל בכל שלב. דילוג משנה את המסלול המומלץ וניתן לביטול; הוא אינו מעיד על שליטה בחומר.",
+    "summary": "{{complete}} הושלמו · {{skipped}} דולגו · {{remaining}} נותרו",
+    "routeEnd": "הגעת לסוף המסלול שבחרת. אפשר לחזור לכל תוכן, כולל תוכן שדולג.",
+    "completed": "הושלם",
+    "skipped": "דולג",
+    "pending": "טרם הושלם",
+    "startHere": "התחל מכאן",
+    "restore": "החזר למסלול",
+    "skip": "דלג",
+    "confirmTitle": "לדלג על יתרת היחידה?",
+    "confirmBody": "{{count}} שלבים שטרם הושלמו יוסרו מההמשך המומלץ. עבודה קודמת תישמר ואפשר לבטל את הדילוג.",
+    "chooseUnit": "בחר יחידה",
+    "chooseStep": "בחירת שלב ודילוג",
+    "prerequisite": "ידע מקדים מומלץ: {{topics}}",
+    "words": "מילים",
+    "meeting": "מפגש",
+    "homework": "תרגול",
+    "wordsRecommended": "מומלץ להכיר {{count}} מילים לפני המפגש. אפשר להתחיל גם עכשיו.",
+    "selectionChanged": "השיעור שנבחר השתנה או אינו זמין. חזור למפת הקורס ובחר אותו מחדש.",
+    "finishedPrograms": "תוכניות שהסתיימו"
   }
 }

@@ -22,7 +22,7 @@ import { RemoteState } from "../components/RemoteState";
 import { useResource } from "../lib/useResource";
 import { useLearningLanguage } from "../lib/useLearningLanguage";
 import { courseApi, lessonLink } from "../lib/courses";
-import { completedEnglishUnit, englishPathLevels } from "../lib/englishPath";
+import { completedEnglishUnit, resolvedEnglishUnit, englishPathLevels } from "../lib/englishPath";
 import {
   chooseHomeLanguage,
   homeLanguage,
@@ -183,7 +183,7 @@ export function DevDashboardPage() {
     (level) => level.packs,
   );
   const nextPack =
-    path.find((pack) => !completedEnglishUnit(pack)) ?? path.at(-1);
+    path.find((pack) => !resolvedEnglishUnit(pack)) ?? path.at(-1);
   const isPath = selected === "english-path" && code === "en";
   const isProgram = !!course || isPath;
   const completed = course
@@ -194,7 +194,7 @@ export function DevDashboardPage() {
     path.length;
   const programDone = course
     ? !course.nextLesson
-    : isPath && total > 0 && completed >= total;
+    : isPath && total > 0 && path.every(resolvedEnglishUnit);
   const nextNumber =
     course?.nextLesson && plan
       ? plan.units

@@ -9,7 +9,7 @@ import { useFeedback } from "../components/Feedback";
 import { courseApi, type Course } from "../lib/courses";
 import { useResource } from "../lib/useResource";
 import { product, wordPacksSchema, errorMessage } from "../lib/product";
-import { englishPathLevels, completedEnglishUnit } from "../lib/englishPath";
+import { englishPathLevels, resolvedEnglishUnit } from "../lib/englishPath";
 import { getLanguageOptions } from "../lib/languages";
 import { chooseProgram, selectedProgram } from "../lib/learningNavigation";
 
@@ -104,7 +104,7 @@ export function ProgramsPage() {
   const path = englishPathLevels(packs.data?.packs ?? []).flatMap(
     (level) => level.packs,
   );
-  const next = path.find((pack) => !completedEnglishUnit(pack));
+  const next = path.find((pack) => !resolvedEnglishUnit(pack));
   const groups = new Map<string, Course[]>();
   for (const course of courses.data?.courses ?? []) {
     const completed = course.activeVersion !== null && !course.nextLesson;

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { completedEnglishUnit, englishPathLevels } from "../lib/englishPath";
+import { completedEnglishUnit, resolvedEnglishUnit, englishPathLevels } from "../lib/englishPath";
 import type { WordPack } from "../lib/product";
 import { PathArtwork } from "./PathArtwork";
 
@@ -28,7 +28,7 @@ export function UnitLevels({
   const featured =
     visible.find((pack) => pack.id === selectedId) ??
     visible.find((pack) => pack.id === current?.id) ??
-    visible.find((pack) => !completedEnglishUnit(pack)) ??
+    visible.find((pack) => !resolvedEnglishUnit(pack)) ??
     visible[0];
   const upcoming = featured?.teacherStations?.find((step) => step.available);
   return (
@@ -134,7 +134,9 @@ export function UnitLevels({
                     {t(
                       completedEnglishUnit(pack)
                         ? "englishPath.completed"
-                        : pack.id === current?.id
+                        : pack.progress.pathSkipped
+                          ? "pathChoices.skipped"
+                          : pack.id === current?.id
                           ? "courses.youAreHere"
                           : "pathUi.canBrowse",
                     )}

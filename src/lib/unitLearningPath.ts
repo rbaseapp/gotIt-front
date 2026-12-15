@@ -4,7 +4,38 @@ import { product, uuid } from "./product";
 
 const station = z.enum(["supported", "midpoint", "review"]);
 export const unitLearningPathSchema = z.object({
+  readings: z
+    .array(
+      z.object({
+        id: z.string(),
+        title: z.string(),
+        passage: z.string(),
+        after: z.string(),
+        estimatedMinutes: z.number(),
+        questions: z.array(z.string()),
+        contentHash: z.string(),
+        complete: z.boolean(),
+        recommended: z.boolean(),
+      }),
+    )
+    .optional(),
   packId: uuid,
+  navigationRevision: z.number().int().optional(),
+  navigationComplete: z.boolean().optional(),
+  skippedSteps: z.number().int().optional(),
+  steps: z
+    .array(
+      z.object({
+        key: z.string(),
+        kind: z.enum(["words", "meeting", "homework"]),
+        station,
+        complete: z.boolean(),
+        skipped: z.boolean(),
+        available: z.boolean(),
+        homeworkId: uuid.nullable(),
+      }),
+    )
+    .optional(),
   words: z.array(
     z.object({
       sourceText: z.string(),
@@ -37,6 +68,27 @@ export const getUnitLearningPath = (id: string) =>
   product(
     z.object({ path: unitLearningPathSchema }),
     `private-lessons/units/${id}/map`,
+  );
+export const chooseUnitPath = (
+  id: string,
+  input: { revision: number; eventId: string; skipped: boolean; step?: string },
+) =>
+  product(
+    z.object({ path: unitLearningPathSchema }),
+    `private-lessons/units/${id}/path-choices`,
+    "POST",
+    input,
+  );
+export const completeUnitReading = (
+  id: string,
+  readingId: string,
+  contentHash: string,
+) =>
+  product(
+    z.object({ path: unitLearningPathSchema }),
+    `private-lessons/units/${id}/readings/${encodeURIComponent(readingId)}`,
+    "POST",
+    { contentHash },
   );
 export function homeworkTaskLink(
   id: string,
